@@ -1,5 +1,5 @@
 import request from '@/lib/request'
-import { LoginUserReq } from '@/lib/types'
+import { LoginResponse, LoginUserReq, VerifyEmailCodeReq } from '@/lib/types'
 import urls from '@/lib/urls'
 
 // const GET = <T>(url: string, params?: any, abort?: AbortController) => request.get<T>(url, params, abort)
@@ -8,6 +8,12 @@ const POST = <T>(url: string, params?: any, abort?: AbortController) => request.
 // const DELETE = <T>(url: string, params?: any, abort?: AbortController) => request.delete<T>(url, params, abort)
 
 export default {
-  login: (user: LoginUserReq, abort?: AbortController) => POST<string>(urls.login, user, abort),
+  // 用户登录接口
+  // @param user - 登录用户信息，包含用户名和密码等字段，类型为LoginUserReq
+  // @param abort - 可选的AbortController实例，用于取消请求
+  // @returns 返回一个Promise，解析为字符串类型的token或认证信息
+  login: (user: LoginUserReq, abort?: AbortController) => POST<LoginResponse>(urls.login, user, abort),
   register: (user: LoginUserReq, abort?: AbortController) => POST<string>(urls.register, user, abort),
+  sendEmailCode: (email: string, abort?: AbortController) => POST<string>(urls.sendEmailCode, { email }, abort),
+  verifyEmailCode: (body: VerifyEmailCodeReq, abort?: AbortController) => POST<string>(urls.verifyEmailCode, body, abort),
 }

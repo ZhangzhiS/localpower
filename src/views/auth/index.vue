@@ -40,7 +40,7 @@
               {{ passwordValidateMsg }}
             </p>
           </div>
-          <div v-if="pageName === AuthPageEnum.Register" class="flex flex-col mb-12">
+          <div v-if="pageName === AuthPageEnum.Register" class="flex flex-col mb-4">
             <div class="flex relative">
               <span
                 class="inline-flex items-center px-3 border-t bg-white border-l border-b border-gray-300 text-gray-500 shadow-sm text-sm">
@@ -53,6 +53,29 @@
             </div>
             <p v-if="confirmPasswordValidateMsg.length > 0" class="mt-2 text-sm text-red-600">
               {{ confirmPasswordValidateMsg }}
+            </p>
+          </div>
+          <div v-if="pageName === AuthPageEnum.Register" class="flex flex-col mb-12">
+            <div class="flex relative">
+              <span
+                class="inline-flex items-center px-3 border-t bg-blue border-l border-b border-gray-300 text-gray-500 shadow-sm text-sm">
+                <AuthEmail />
+              </span>
+              <input @input="validateVerificationCodeInput" v-model="verificationCode" type="text" id="verificationCode"
+                class="inline-flex flex-1 appearance-none border border-gray-300 w-60 py-2 px-4 bg-white text-gray-700 placeholder-gray-400 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"
+                placeholder="Verification Code" />
+              <button @click="sendVerificationCode" type="button"
+                :disabled="countdown > 0"
+                :class="[
+                  'w-48 px-6 py-2 transition ease-in duration-200 hover:text-white border-2 border-gray-500 focus:outline-none', 
+                  countdown > 0 ? 'hover:bg-gray-300': 'hover:bg-gray-800'
+                ]">
+                {{ countdown > 0 ? `Resend in ${countdown}s` : 'Send Code' }}
+              </button>
+
+            </div>
+            <p v-if="verificationCodeMsg.length > 0" class="mt-2 text-sm text-red-600">
+              {{ verificationCodeMsg }}
             </p>
           </div>
           <button @click="onSubmit" type="submit"
@@ -77,12 +100,14 @@ import AuthEmail from "@/components/icons/AuthEmail.vue";
 import AuthLock from "@/components/icons/AuthLock.vue";
 import { useUserStore } from "@/store/modules/user";
 import { toast } from "@/lib/toast";
+import { useRouter } from "vue-router";
+import { isEmail, isNumber } from "@/lib/is";
 
 const userStore = useUserStore();
 
 const { VITE_APP_NAME } = import.meta.env;
 
-const pageName = ref(AuthPageEnum.Login);
+const pageName = ref(AuthPageEnum.Register);
 
 const email = ref<string>("781029588@qq.com");
 const password = ref<string>("qqww123..0");
@@ -90,25 +115,32 @@ const confirm_password = ref<string>("");
 const emailValidateMsg = ref("");
 const passwordValidateMsg = ref("");
 const confirmPasswordValidateMsg = ref("");
+const verificationCode = ref<string>("");
+const verificationCodeMsg = ref("");
+const countdown = ref<number>(0);
 
-// const router = useRouter();
+
+const router = useRouter();
 
 const onSubmit = async () => {
   if (pageName.value === AuthPageEnum.Login) {
-    const loginRes = await userStore.login(email.value, password.value);
-    console.log(1111, loginRes)
+    try {
+
+      await userStore.login(email.value, password.value);
+    } catch (error: any) {
+      toast.error("Login failed: " + error.message);
+      return
+    }
     toast.success("Login successful");
+    router.push("/")
   } else if (pageName.value === AuthPageEnum.Register) {
     await userStore.register(email.value, password.value);
     pageName.value = AuthPageEnum.Login;
-  } else {
-    console.log("Not implemented yet");
   }
 };
 
 const validateEmailInput = (event: any) => {
-  const regex = /\w[-\w.+]*@([A-Za-z0-9][-A-Za-z0-9]+\.)+[A-Za-z]{2,14}/;
-  if (!regex.test(event.target.value)) {
+  if (!isEmail(event.target.value)) {
     emailValidateMsg.value = "邮箱格式不正确";
   } else {
     emailValidateMsg.value = "";
@@ -123,11 +155,48 @@ const validatePasswordInput = (event: any) => {
   }
 };
 
-const validateConfirmPasswordInput = () => {
+const validateConfirmPasswordInput = (_event: any) => {
   if (password.value == confirm_password.value) {
     confirmPasswordValidateMsg.value = "";
   } else {
     confirmPasswordValidateMsg.value = "两次输入的密码不一致";
+  }
+};
+
+const validateVerificationCodeInput = async (event: any) => {
+  if (!isNumber(event.target.value)) {
+    event.target.value = event.target.value.slice(0, -1)
+  }
+  if (verificationCode.value && verificationCode.value.length === 6) {
+    await userStore.verifyEmailCode(email.value, verificationCode.value);
+  }
+}
+
+const sendVerificationCode = async () => {
+  if (countdown.value > 0) return;
+
+  // 验证邮箱格式
+  if (!isEmail(email.value)) {
+    verificationCodeMsg.value = "请输入有效的邮箱地址";
+    return;
+  }
+
+  try {
+    // 这里调用发送验证码的API
+    // await userStore.sendVerificationCode(email.value);
+    verificationCodeMsg.value = "";
+    toast.success("验证码已发送");
+
+    // 开始倒计时
+    countdown.value = 60;
+    const timer = setInterval(() => {
+      countdown.value--;
+      if (countdown.value <= 0) {
+        clearInterval(timer);
+      }
+    }, 1000);
+  } catch (error) {
+    verificationCodeMsg.value = "验证码发送失败，请稍后重试";
   }
 };
 

@@ -7,7 +7,8 @@ const prefix = VITE_SERVICE_URL + "/api/v1/"
 export default {
 
   // auth相关
-  // 登录
   login: `${prefix + URLEnum.AUTH}/login`,
   register: `${prefix + URLEnum.AUTH}/register`,
+  verifyEmailCode: `${prefix + URLEnum.AUTH}/verify/code`,
+  sendEmailCode: `${prefix + URLEnum.AUTH}/email/code`,
 }

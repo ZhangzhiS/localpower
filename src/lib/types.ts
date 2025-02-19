@@ -16,3 +16,14 @@ export type LoginUserReq = {
   /** 密码 */
   password: string
 }
+
+
+export type LoginResponse = {
+  user_id: string
+}
+
+
+export type VerifyEmailCodeReq = {
+  email: string
+  code: string
+}

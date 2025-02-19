@@ -1,3 +1,4 @@
+import { UID } from '@/enums';
 import apis from '@/services/apis';
 import { store } from '@/store'
 
@@ -10,11 +11,8 @@ export const useUserStore = defineStore('user', () => {
       email: email,
       password: password,
     });
-      console.log('login success', loginRes)
-    // if (loginRes) {
-    //   console.log('login success', loginRes)
-    // }
-    return loginRes
+    console.log('login success', loginRes)
+    localStorage.setItem(UID, loginRes.user_id)
   }
 
   async function register(email: string, password: string) {
@@ -27,9 +25,31 @@ export const useUserStore = defineStore('user', () => {
     }
   }
 
+  async function sendEmailCode(email: string) {
+    const sendEmailCodeRes = await apis.sendEmailCode(email);
+    console.log('sendEmailCode success', sendEmailCodeRes)
+    return true
+  }
+
+  async function verifyEmailCode(email: string, code: string): Promise<boolean> {
+    const verifyRes = await apis.verifyEmailCode({
+      email: email,
+      code: code,
+    });
+    console.log('verifyEmailCode success', verifyRes)
+    return true
+  }
+
+  async function getAccessToken(user_id: string, device_id: string) {
+    console.log('getAccessToken', user_id, device_id)
+  }
+
   return {
     login,
-    register
+    register,
+    verifyEmailCode,
+    sendEmailCode,
+    getAccessToken,
   }
 })
 
