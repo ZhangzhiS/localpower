@@ -1,0 +1,13 @@
+import { URLEnum } from '@/enums'
+
+const { VITE_SERVICE_URL } = import.meta.env
+// 本地配置到 .env.development 里面修改。生产配置在 .env.production 里面
+const prefix = VITE_SERVICE_URL + "/api/v1/"
+
+export default {
+
+  // auth相关
+  // 登录
+  login: `${prefix + URLEnum.AUTH}/login`,
+  register: `${prefix + URLEnum.AUTH}/register`,
+}
