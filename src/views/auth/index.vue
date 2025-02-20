@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-wrap w-full">
-    <div class="flex flex-col w-full md:w-1/2">
+    <div class="flex flex-col w-full md:w-3/5">
       <div class="flex justify-center pt-6 md:justify-start md:pl-12 md:-mb-24">
         <a href="https://github.com" target="_blank" class="p-3 text-l font-bold text-white bg-black">
           {{ VITE_APP_NAME }}.
@@ -86,7 +86,7 @@
         <AuthPageChange v-model="pageName" />
       </div>
     </div>
-    <div class="w-1/2 shadow-2xl">
+    <div class="w-2/5 shadow-2xl">
       <img class="hidden object-cover w-full h-screen md:block" src="@/assets/auto.png" />
     </div>
   </div>
@@ -136,6 +136,7 @@ const onSubmit = async () => {
   } else if (pageName.value === AuthPageEnum.Register) {
     await userStore.register(email.value, password.value);
     pageName.value = AuthPageEnum.Login;
+  } else {
   }
 };
 
