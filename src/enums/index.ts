@@ -24,6 +24,7 @@ export enum URLEnum {
   USER = 'user',
   /**Token*/
   AUTH = 'auth',
+  DEVICES = 'devices',
 }
 
 /** pinia存储的名称 */
@@ -33,6 +34,7 @@ export enum StoresEnum {
 /** localStorage存储的名称 */
 export const TOKEN_KEY = 'accessToken'
 export const UID = 'userId'
+export const DID = 'deviceId'
 export const DEVICE_CODE = 'deviceCode'
 export const USER_INFO = 'userInfo'
 export const DEVICE_INFO = 'deviceInfo'

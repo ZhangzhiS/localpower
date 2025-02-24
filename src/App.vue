@@ -5,18 +5,18 @@
   
 import { onMounted } from "vue";
 import { useRouter } from "vue-router";
-import { useUserStore } from "./store/modules/user";
 import { invoke } from "@tauri-apps/api/core";
 const router = useRouter();
 
-const userStore = useUserStore();
-
-onMounted(() => {
+onMounted( async () => {
   // 获取设备 code
-  router.replace({ path: "/auth" });
-  invoke("get_machine_id", {}).then((mid) => {
-    console.log(mid);
-  })
+  const deviceCode = await invoke("get_machine_id")
+  if (!deviceCode) {
+    console.log("Failed to get device code");
+    router.replace({ path: "/err" });
+    return;
+  }
+  localStorage.setItem("deviceCode", deviceCode as string);
 })
 
 </script>

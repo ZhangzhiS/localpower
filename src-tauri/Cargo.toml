@@ -28,4 +28,5 @@ reqwest = "0.12.12"
 thiserror = "2"
 tauri-plugin-os = "2"
 tauri-plugin-http = "2"
+tauri-plugin-process = "2"
 

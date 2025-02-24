@@ -64,15 +64,12 @@
               <input @input="validateVerificationCodeInput" v-model="verificationCode" type="text" id="verificationCode"
                 class="inline-flex flex-1 appearance-none border border-gray-300 w-60 py-2 px-4 bg-white text-gray-700 placeholder-gray-400 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"
                 placeholder="Verification Code" />
-              <button @click="sendVerificationCode" type="button"
-                :disabled="countdown > 0"
-                :class="[
-                  'w-48 px-6 py-2 transition ease-in duration-200 hover:text-white border-2 border-gray-500 focus:outline-none', 
-                  countdown > 0 ? 'hover:bg-gray-300': 'hover:bg-gray-800'
-                ]">
-                {{ countdown > 0 ? `Resend in ${countdown}s` : 'Send Code' }}
+              <button @click="sendVerificationCode" type="button" :disabled="countdown > 0" :class="[
+                'w-48 px-6 py-2 transition ease-in duration-200 hover:text-white border-2 border-gray-500 focus:outline-none',
+                countdown > 0 ? 'hover:bg-gray-300' : 'hover:bg-gray-800',
+              ]">
+                {{ countdown > 0 ? `Resend in ${countdown}s` : "Send Code" }}
               </button>
-
             </div>
             <p v-if="verificationCodeMsg.length > 0" class="mt-2 text-sm text-red-600">
               {{ verificationCodeMsg }}
@@ -107,7 +104,7 @@ const userStore = useUserStore();
 
 const { VITE_APP_NAME } = import.meta.env;
 
-const pageName = ref(AuthPageEnum.Register);
+const pageName = ref(AuthPageEnum.Login);
 
 const email = ref<string>("781029588@qq.com");
 const password = ref<string>("qqww123..0");
@@ -119,20 +116,18 @@ const verificationCode = ref<string>("");
 const verificationCodeMsg = ref("");
 const countdown = ref<number>(0);
 
-
 const router = useRouter();
 
 const onSubmit = async () => {
   if (pageName.value === AuthPageEnum.Login) {
     try {
-
       await userStore.login(email.value, password.value);
     } catch (error: any) {
       toast.error("Login failed: " + error.message);
-      return
+      return;
     }
     toast.success("Login successful");
-    router.push("/")
+    router.replace({ path: "/redirect/home" });
   } else if (pageName.value === AuthPageEnum.Register) {
     await userStore.register(email.value, password.value);
     pageName.value = AuthPageEnum.Login;
@@ -166,12 +161,12 @@ const validateConfirmPasswordInput = (_event: any) => {
 
 const validateVerificationCodeInput = async (event: any) => {
   if (!isNumber(event.target.value)) {
-    event.target.value = event.target.value.slice(0, -1)
+    event.target.value = event.target.value.slice(0, -1);
   }
   if (verificationCode.value && verificationCode.value.length === 6) {
     await userStore.verifyEmailCode(email.value, verificationCode.value);
   }
-}
+};
 
 const sendVerificationCode = async () => {
   if (countdown.value > 0) return;
@@ -200,5 +195,4 @@ const sendVerificationCode = async () => {
     verificationCodeMsg.value = "验证码发送失败，请稍后重试";
   }
 };
-
 </script>

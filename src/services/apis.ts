@@ -1,9 +1,17 @@
-import request from '@/lib/request'
-import { LoginResponse, LoginUserReq, VerifyEmailCodeReq } from '@/lib/types'
-import urls from '@/lib/urls'
+import request from "@/lib/request";
+import {
+  LoginResp,
+  LoginUserReq,
+  VerifyEmailCodeReq,
+  GetDeviceInfoReq,
+  GetAccessTokenResp,
+  DeviceInfoResp,
+} from "@/lib/types";
+import urls from "@/lib/urls";
 
 // const GET = <T>(url: string, params?: any, abort?: AbortController) => request.get<T>(url, params, abort)
-const POST = <T>(url: string, params?: any, abort?: AbortController) => request.post<T>(url, params, abort)
+const POST = <T>(url: string, params?: any, abort?: AbortController) =>
+  request.post<T>(url, params, abort);
 // const PUT = <T>(url: string, params?: any, abort?: AbortController) => request.put<T>(url, params, abort)
 // const DELETE = <T>(url: string, params?: any, abort?: AbortController) => request.delete<T>(url, params, abort)
 
@@ -12,8 +20,16 @@ export default {
   // @param user - 登录用户信息，包含用户名和密码等字段，类型为LoginUserReq
   // @param abort - 可选的AbortController实例，用于取消请求
   // @returns 返回一个Promise，解析为字符串类型的token或认证信息
-  login: (user: LoginUserReq, abort?: AbortController) => POST<LoginResponse>(urls.login, user, abort),
-  register: (user: LoginUserReq, abort?: AbortController) => POST<string>(urls.register, user, abort),
-  sendEmailCode: (email: string, abort?: AbortController) => POST<string>(urls.sendEmailCode, { email }, abort),
-  verifyEmailCode: (body: VerifyEmailCodeReq, abort?: AbortController) => POST<string>(urls.verifyEmailCode, body, abort),
-}
+  login: (user: LoginUserReq, abort?: AbortController) =>
+    POST<LoginResp>(urls.login, user, abort),
+  register: (user: LoginUserReq, abort?: AbortController) =>
+    POST<string>(urls.register, user, abort),
+  sendEmailCode: (email: string, abort?: AbortController) =>
+    POST<string>(urls.sendEmailCode, { email }, abort),
+  verifyEmailCode: (body: VerifyEmailCodeReq, abort?: AbortController) =>
+    POST<string>(urls.verifyEmailCode, body, abort),
+  getDeviceInfo: (body: GetDeviceInfoReq, abort?: AbortController) =>
+    POST<DeviceInfoResp>(urls.getDeviceInfo, body, abort),
+  getAccessToken: (user_id: string, device_id: string) =>
+    POST<GetAccessTokenResp>(urls.getAccessToken, { user_id, device_id }),
+};

@@ -11,4 +11,6 @@ export default {
   register: `${prefix + URLEnum.AUTH}/register`,
   verifyEmailCode: `${prefix + URLEnum.AUTH}/verify/code`,
   sendEmailCode: `${prefix + URLEnum.AUTH}/email/code`,
+  getAccessToken: `${prefix + URLEnum.AUTH}/access/token`,
+  getDeviceInfo: `${prefix + URLEnum.DEVICES}/info`,
 }
