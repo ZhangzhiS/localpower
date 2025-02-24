@@ -13,4 +13,5 @@ export default {
   sendEmailCode: `${prefix + URLEnum.AUTH}/email/code`,
   getAccessToken: `${prefix + URLEnum.AUTH}/access/token`,
   getDeviceInfo: `${prefix + URLEnum.DEVICES}/info`,
+  registerDevice: `${prefix + URLEnum.DEVICES}/add`,
 }

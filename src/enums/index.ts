@@ -11,7 +11,7 @@ export enum RCodeEnum {
   /**成功请求*/
   OK = 0,
   /**请求错误*/
-  FAIL = '400',
+  FAIL = 1,
   /**服务器出现问题*/
   SERVE_EXCEPTION = '500',
   /**业务出现问题*/

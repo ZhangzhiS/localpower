@@ -1,42 +1,54 @@
 /**响应请求体*/
 export type ServiceResponse = {
-  /** 成功标识true or false */
-  success: boolean;
   /** 错误码 */
-  errCode: number;
+  code: number;
   /** 错误消息 */
-  errMsg: string;
+  msg: string;
   /** 数据 */
   data: any;
 };
 
-export type LoginUserReq = {
+
+export interface BaseResponse<T> {
+  code: number;
+  msg: string;
+  data: T;
+}
+
+export interface LoginUserReq  {
   /** 账号 */
   email: string;
   /** 密码 */
   password: string;
 };
 
-export type LoginResp = {
+export interface LoginResp  {
   user_id: string;
 };
 
-export type VerifyEmailCodeReq = {
+export interface VerifyEmailCodeReq  {
   email: string;
   code: string;
 };
 
-export type GetDeviceInfoReq = {
+export interface GetDeviceInfoReq  {
   user_id: string;
   device_code: string;
 };
 
-export type GetAccessTokenResp = {
+
+export interface RegisterDeviceReq  {
+  user_id: string;
+  device_code: string;
+  device_info: any
+}
+
+export interface GetAccessTokenResp  {
   token_type: string;
   access_token: string;
 };
 
-export type DeviceInfoResp = {
+export interface DeviceInfoResp  {
   device_id: string;
   user_id: string;
   status: number;

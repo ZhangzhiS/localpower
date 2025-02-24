@@ -199,7 +199,7 @@ async function Http<T = any>(
 			});
 
 			// 若有success === false，需要重试
-			if (responseData && responseData.code != RCodeEnum.OK) {
+			if (!responseData) {
 				console.log("❎ 请求错误")
 				const errorMessage = responseData.msg || "服务器返回错误";
 				throw new AppException(errorMessage, {

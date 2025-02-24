@@ -11,7 +11,7 @@
           Please ReStart Or Contact TG@xuxu
         </h2>
         <p class="font-extrabold text-white text-8xl my-44 animate-bounce">
-          <a @click="quitProgress">QuitLocalPower</a>
+          <a @click="quitProgress">Quit Local Power</a>
         </p>
       </div>
     </div>

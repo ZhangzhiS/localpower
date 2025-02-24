@@ -17,6 +17,9 @@ import Loading from "@/components/loading/index.vue";
 import { onMounted, ref } from "vue";
 
 const loading_text = ref<string>("初始化中");
+import { useUserStore } from "@/store/modules/user";
+
+const userStore = useUserStore();
 
 const route = useRoute();
 const router = useRouter();
@@ -24,12 +27,16 @@ const router = useRouter();
 const { params, query } = route;
 const { path } = params;
 
-onMounted(() => {
+onMounted(async () => {
   if (path === "home") {
     console.log("Home page", loading_text.value);
     loading_text.value = "获取设备信息"
     console.log("Home page", loading_text.value);
-    // router.replace({ path: "/" + path, query });
+    // 获取设备信息
+    const res = await userStore.getDeviceInfo();
+    if (res) {
+      router.replace({ path: "/" + path, query });
+    }
   }
 });
 </script>

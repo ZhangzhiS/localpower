@@ -45,16 +45,18 @@ const responseInterceptor = async <T>(
       body
     }
   }
+  httpParams.noRetry = true
 
   try {
     const data = await Http(url, httpParams, true, abort)
     const serviceData = (await data.data) as ServiceResponse
+    console.log(`接收到响应 → ${url}`, serviceData)
     //检查服务端返回是否成功，并且中断请求
     // if (!serviceData.success) {
     //   // toast.error(serviceData.errMsg)
     //   return Promise.reject(`http error: ${serviceData.errMsg}`)
     // }
-    return Promise.resolve(serviceData.data)
+    return Promise.resolve(serviceData as T)
   } catch (err) {
     return Promise.reject(`http error: ${err}`)
   }

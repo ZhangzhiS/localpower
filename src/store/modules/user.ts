@@ -6,18 +6,18 @@ import { defineStore } from "pinia";
 import { ref } from "vue";
 
 export const useUserStore = defineStore("user", () => {
-  const user_id = ref<string>("");
-  const device_id = ref<string>("");
-  const device_code = ref<string>("");
-  const token = ref<string>("");
+  const user_id = ref<string>(localStorage.getItem(UID) || "");
+  const device_id = ref<string>(localStorage.getItem(DID) || "");
+  const device_code = ref<string>(localStorage.getItem(DEVICE_CODE) || "" );
+  const token = ref<string>(localStorage.getItem(TOKEN_KEY) || "");
 
   async function login(email: string, password: string) {
     const loginRes = await apis.login({
       email: email,
       password: password,
     });
-    console.log("login success", loginRes);
-    localStorage.setItem(UID, loginRes.user_id);
+    localStorage.setItem(UID, loginRes.data.user_id);
+    user_id.value = loginRes.data.user_id;
   }
 
   async function register(email: string, password: string) {
@@ -51,20 +51,33 @@ export const useUserStore = defineStore("user", () => {
   async function getAccessToken(user_id: string, device_id: string) {
     console.log("getAccessToken", user_id, device_id);
     const resp = await apis.getAccessToken(user_id, device_id);
-    localStorage.setItem(TOKEN_KEY, resp.token_type + ' ' + resp.access_token)
+    localStorage.setItem(TOKEN_KEY, resp.data.token_type + ' ' + resp.data.access_token)
   }
 
-  async function getDeviceInfo(user_id: string) {
+  async function getDeviceInfo() {
     const device_code = localStorage.getItem(DEVICE_CODE);
     if (!device_code) {
       return false
     }
-    console.log("getDeviceInfo", user_id, device_code);
+    console.log("getDeviceInfo", user_id.value, device_code);
     const getDeviceInfoRes = await apis.getDeviceInfo({
-      user_id: user_id,
+      user_id: user_id.value,
       device_code: device_code,
     });
     console.log("getDeviceInfo success", getDeviceInfoRes);
+    
+    if (getDeviceInfoRes.code === 0) {
+      device_id.value = getDeviceInfoRes.data.device_id
+    } else if (getDeviceInfoRes.code === 1) {
+      const deviceRes = await apis.registerDevice({
+        user_id: user_id.value,
+        device_code: device_code,
+        device_info: {osinfo: {platform: "macos"}},
+      })
+      device_id.value = deviceRes.data.device_id
+    }
+    localStorage.setItem(DID, device_id.value);
+    await getAccessToken(user_id.value, device_id.value)
     return true;
   }
 
