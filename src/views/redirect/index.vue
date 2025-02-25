@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 import { useRoute, useRouter } from "vue-router";
-import Loading from "@/components/loading/index.vue";
+import Loading from "@/components/Loading/index.vue";
 import { onMounted, ref } from "vue";
 
 const loading_text = ref<string>("初始化中");

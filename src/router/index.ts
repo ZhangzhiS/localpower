@@ -1,22 +1,13 @@
 import type { App } from "vue";
 import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
-import Home from "@/components/icons/home.vue"
+import Home from "@/components/Icons/Home.vue";
+import Browser from "@/components/Icons/Browser.vue";
 import { TOKEN_KEY } from "@/enums";
 
 export const Layout = () => import("@/layout/index.vue");
 
 // 静态路由
 export const constantRoutes: RouteRecordRaw[] = [
-	{
-		path: "/redirect",
-		children: [
-			{
-				path: "/redirect/:path(.*)",
-				component: () => import("@/views/redirect/index.vue"),
-				meta: { hidden: true },
-			},
-		],
-	},
 	{
 		path: "/",
 		component: Layout,
@@ -28,7 +19,18 @@ export const constantRoutes: RouteRecordRaw[] = [
 				component: () => import("@/views/home/index.vue"),
 				meta: { title: "Home", icon: Home, hidden: false },
 			},
+			{
+				path: "/browser",
+				name: "Browser",
+				component: () => import("@/views/browser/index.vue"),
+				meta: { title: "Browser", icon: Browser, hidden: false },
+			},
 		],
+	},
+	{
+		path: "/redirect/:path(.*)",
+		component: () => import("@/views/redirect/index.vue"),
+		meta: { hidden: true },
 	},
 	{
 		path: "/auth",
@@ -36,8 +38,8 @@ export const constantRoutes: RouteRecordRaw[] = [
 		meta: { title: "Login", hidden: true },
 	},
 	{
-		path: "/start/err",
-		component: () => import("@/views/startError/index.vue"),
+		path: "/err/start",
+		component: () => import("@/views/err/startError/index.vue"),
 		meta: { title: "Error", hidden: true },
 	},
 ];
@@ -52,25 +54,25 @@ export const router = createRouter({
 	scrollBehavior: () => ({ left: 0, top: 0 }),
 });
 
-const whiteList = ['/auth', '/start/err']
+const whiteList = ["/auth", "/err/start"];
 
 router.beforeEach(async (to, _from, next) => {
-  const hasToken = localStorage.getItem(TOKEN_KEY)
-  console.log(to.path, to.path.indexOf('/redirect') === 0)
-  if (hasToken) {
-    if (to.path === '/auth') {
-      next({ path: '/' })
-      return
-    }
-    next()
-  } else {
-    if (whiteList.includes(to.path) || to.path.indexOf('/redirect') === 0) {
-      next()
-    } else {
-      next({ path: '/auth' })
-    }
-  }
-})
+	const hasToken = localStorage.getItem(TOKEN_KEY);
+	console.log(to.path, to.path.indexOf("/redirect") === 0);
+	if (hasToken) {
+		if (to.path === "/auth") {
+			next({ path: "/" });
+			return;
+		}
+		next();
+	} else {
+		if (whiteList.includes(to.path) || to.path.indexOf("/redirect") === 0) {
+			next();
+		} else {
+			next({ path: "/auth" });
+		}
+	}
+});
 
 // 全局注册 router
 export function setupRouter(app: App<Element>) {

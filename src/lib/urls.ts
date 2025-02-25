@@ -12,6 +12,11 @@ export default {
   verifyEmailCode: `${prefix + URLEnum.AUTH}/verify/code`,
   sendEmailCode: `${prefix + URLEnum.AUTH}/email/code`,
   getAccessToken: `${prefix + URLEnum.AUTH}/access/token`,
+
+  // user相关
+  getMe: `${prefix + URLEnum.USER}/me`,
+
+  // device相关
   getDeviceInfo: `${prefix + URLEnum.DEVICES}/info`,
   registerDevice: `${prefix + URLEnum.DEVICES}/add`,
 }

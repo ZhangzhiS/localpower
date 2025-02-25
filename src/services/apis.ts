@@ -7,7 +7,8 @@ import {
   GetAccessTokenResp,
   DeviceInfoResp,
   RegisterDeviceReq,
-  BaseResponse
+  BaseResponse,
+  MeResponse
 } from "@/lib/types";
 import urls from "@/lib/urls";
 
@@ -26,6 +27,7 @@ export default {
   sendEmailCode: (email: string, abort?: AbortController) => POST<string>(urls.sendEmailCode, { email }, abort),
   verifyEmailCode: (body: VerifyEmailCodeReq, abort?: AbortController) => POST<BaseResponse<string>>(urls.verifyEmailCode, body, abort),
   getAccessToken: (user_id: string, device_id: string) => POST<BaseResponse<GetAccessTokenResp>>(urls.getAccessToken, { user_id, device_id }),
+  getMe: () => GET<BaseResponse<MeResponse>>(urls.getMe),
   getDeviceInfo: (params: GetDeviceInfoReq, abort?: AbortController) => GET<BaseResponse<DeviceInfoResp>>(urls.getDeviceInfo, params, abort),
   registerDevice: (body: RegisterDeviceReq, abort?: AbortController) => POST<BaseResponse<DeviceInfoResp>>(urls.registerDevice, body, abort),
 };

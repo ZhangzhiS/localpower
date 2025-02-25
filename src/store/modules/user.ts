@@ -1,6 +1,7 @@
 import { DEVICE_CODE, DID, TOKEN_KEY, UID } from "@/enums";
 import apis from "@/services/apis";
 import { store } from "@/store";
+import { DeviceInfoResp, UserInfo } from "@/lib/types";
 
 import { defineStore } from "pinia";
 import { ref } from "vue";
@@ -10,6 +11,16 @@ export const useUserStore = defineStore("user", () => {
   const device_id = ref<string>(localStorage.getItem(DID) || "");
   const device_code = ref<string>(localStorage.getItem(DEVICE_CODE) || "" );
   const token = ref<string>(localStorage.getItem(TOKEN_KEY) || "");
+  const user = ref<UserInfo>({
+    user_id: "",
+    email: "",
+  });
+  const device = ref<DeviceInfoResp>({
+    device_id: "",
+    user_id: "",
+    status: 0,
+    vip_expire: "",
+  })
 
   async function login(email: string, password: string) {
     const loginRes = await apis.login({
@@ -81,6 +92,12 @@ export const useUserStore = defineStore("user", () => {
     return true;
   }
 
+  async function getAccountDetail() {
+    const accountDetailRes = await apis.getMe();
+    user.value = accountDetailRes.data.user;
+    device.value = accountDetailRes.data.device;
+  }
+
   function isLoggedIn(): boolean {
     const l_user_id = localStorage.getItem(UID);
     const l_device_id = localStorage.getItem(DID);
@@ -99,6 +116,8 @@ export const useUserStore = defineStore("user", () => {
     user_id,
     device_id,
     device_code,
+    user,
+    device,
 
     //actions
     login,
@@ -108,6 +127,7 @@ export const useUserStore = defineStore("user", () => {
     getAccessToken,
     isLoggedIn,
     getDeviceInfo,
+    getAccountDetail,
   };
 });
 

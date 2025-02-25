@@ -8,13 +8,17 @@ export type ServiceResponse = {
   data: any;
 };
 
+export interface UserInfo {
+  user_id: string;
+  email: string;
+  invite_code?: string;
+}
 
 export interface BaseResponse<T> {
   code: number;
   msg: string;
   data: T;
 }
-
 export interface LoginUserReq  {
   /** 账号 */
   email: string;
@@ -53,4 +57,9 @@ export interface DeviceInfoResp  {
   user_id: string;
   status: number;
   vip_expire: string;
+}
+
+export interface MeResponse {
+  user: UserInfo;
+  device: DeviceInfoResp
 }

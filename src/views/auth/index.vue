@@ -93,8 +93,8 @@
 import { ref } from "vue";
 import AuthPageChange from "./components/AuthPageChange.vue";
 import { AuthPageEnum } from "./dataSet";
-import AuthEmail from "@/components/icons/AuthEmail.vue";
-import AuthLock from "@/components/icons/AuthLock.vue";
+import AuthEmail from "@/components/Icons/AuthEmail.vue";
+import AuthLock from "@/components/Icons/AuthLock.vue";
 import { useUserStore } from "@/store/modules/user";
 import { toast } from "@/lib/toast";
 import { useRouter } from "vue-router";

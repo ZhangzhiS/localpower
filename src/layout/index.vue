@@ -22,12 +22,12 @@ const toggleSidebar = () => {
         }"
       >
         <div class="h-full bg-white dark:bg-gray-700">
-          <div class="flex items-center justify-start pt-6 ml-8">
+          <div class="flex items-center justify-start pt-6 ml-4">
             <img class="h-10" src="@/assets/1.png" />
             <span
-              class="text-gray-600 dark:text-gray-300 ml-2 text-2xl font-bold"
+              class="text-gray-600 dark:text-gray-300  text-xl font-bold"
             >
-              MT
+              LocalPower
             </span>
           </div>
           <SideBar></SideBar>

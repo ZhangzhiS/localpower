@@ -1,6 +1,6 @@
 import { fetch } from "@tauri-apps/plugin-http";
 import { AppException, ErrorType } from "./exception";
-import { RCodeEnum } from "@/enums";
+import { RCodeEnum, TOKEN_KEY } from "@/enums";
 
 /**
  * @description 请求参数
@@ -103,7 +103,7 @@ async function Http<T = any>(
 	const { retries = 3, retryDelay, retryOn } = retryOptions;
 
 	// 获取token和指纹
-	const token = localStorage.getItem("TOKEN");
+	const token = localStorage.getItem(TOKEN_KEY);
 	//const fingerprint = await getEnhancedFingerprint()
 
 	// 构建请求头
@@ -116,13 +116,14 @@ async function Http<T = any>(
 
 	// 设置Authorization
 	if (token) {
-		httpHeaders.set("Authorization", `Bearer ${token}`);
+		httpHeaders.set("Authorization", `${token}`);
 	}
 
 	// 设置浏览器指纹
 	//if (fingerprint) {
 	//httpHeaders.set('X-Device-Fingerprint', fingerprint)
 	//}
+	console.log("🤔 Headers:", httpHeaders.get("Authorization"));
 
 	// 构建 fetch 请求选项
 	const fetchOptions: RequestInit = {
