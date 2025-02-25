@@ -4,12 +4,7 @@
       <table class="data-table">
         <thead>
           <tr>
-            <th
-              v-for="column in columns"
-              :key="column.field"
-              class="table-header"
-              :style="{ width: column.width }"
-            >
+            <th v-for="column in columns" :key="column.field" class="table-header" :style="{ width: column.width }">
               {{ column.title }}
             </th>
             <th v-if="hasActions" class="table-header action-header" />
@@ -31,33 +26,15 @@
             </tr>
           </template>
           <template v-else>
-            <tr
-              v-for="row in data"
-              :key="row.id"
-              class="table-row"
-              @click="handleRowClick(row)"
-            >
-              <td
-                v-for="column in columns"
-                :key="column.field"
-                class="table-cell"
-              >
-                <slot
-                  :name="`cell-${column.field}`"
-                  :value="row[column.field]"
-                  :row="row"
-                >
+            <tr v-for="row in data" :key="row.id" class="table-row" @click="handleRowClick(row)">
+              <td v-for="column in columns" :key="column.field" class="table-cell">
+                <slot :name="`cell-${column.field}`" :value="row[column.field]" :row="row">
                   {{ row[column.field] }}
                 </slot>
               </td>
               <td v-if="hasActions" class="table-cell action-cell">
-                <button
-                  v-for="action in actions"
-                  :key="action.label"
-                  type="button"
-                  class="action-button"
-                  @click.stop="action.onClick(row, $event)"
-                >
+                <button v-for="action in actions" :key="action.label" type="button" class="action-button"
+                  @click.stop="action.onClick(row, $event)">
                   {{ action.label }}
                 </button>
               </td>
@@ -75,8 +52,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineProps, defineEmits, onMounted } from 'vue';
-import Pagination from './components/pagination.vue';
+import { computed } from "vue";
+import Pagination from "./components/pagination.vue";
 
 interface BasicColumn {
   title: string;
@@ -98,8 +75,8 @@ const props = defineProps({
   columns: {
     type: Array as () => BasicColumn[],
     required: true,
-    validator: (value: BasicColumn[]) => 
-      value.every(col => 'title' in col && 'field' in col)
+    validator: (value: BasicColumn[]) =>
+      value.every((col) => "title" in col && "field" in col),
   },
   actions: {
     type: Array as () => TableAction[],
@@ -111,7 +88,7 @@ const props = defineProps({
   },
   emptyText: {
     type: String,
-    default: 'No data available',
+    default: "No data available",
   },
   totalItems: {
     type: Number,
@@ -123,26 +100,28 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['row-click', 'page-change']);
+const emit = defineEmits(["row-click", "page-change"]);
 
 const hasActions = computed(() => props.actions.length > 0);
 
 const handleRowClick = (row: any) => {
-  emit('row-click', row);
+  emit("row-click", row);
 };
 
 const handlePageChange = (page: number) => {
-  emit('page-change', page);
+  emit("page-change", page);
 };
-
 </script>
 
-<style scoped>
+<style>
+@reference "tailwindcss";
+
 .table-container {
-  @apply px-4 py-4 -mx-4 overflow-x-auto sm:-mx-8 sm:px-8;
-
+  @apply px-4 py-4 -mx-4 overflow-x-auto;
+  @media (min-width: 640px) {
+    @apply -mx-8 px-8;
+  }
 }
-
 
 .table-wrapper {
   @apply inline-block min-w-full min-h-full overflow-hidden rounded-lg shadow;
@@ -182,7 +161,7 @@ const handlePageChange = (page: number) => {
 }
 
 .action-button {
-  @apply text-indigo-600 hover:text-indigo-900 focus:outline-none;
+  @apply text-indigo-600 hover:text-indigo-900 focus:outline-hidden;
 }
 
 .pagination-wrapper {

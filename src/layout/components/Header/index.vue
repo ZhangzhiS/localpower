@@ -19,7 +19,7 @@ onMounted(async () => {
 <template>
   <header class="z-40 flex items-center justify-between w-full h-16">
     <div class="block ml-6 lg:hidden">
-      <button @click="props.toggleSidebar" class="flex items-center p-2 text-gray-500 bg-white rounded-full shadow text-md">
+      <button @click="props.toggleSidebar" class="flex items-center p-2 text-gray-500 bg-white rounded-full shadow-sm text-md">
         <svg width="20" height="20" class="text-gray-400" fill="currentColor" viewBox="0 0 1792 1792"
           xmlns="http://www.w3.org/2000/svg">
           <path
@@ -33,7 +33,7 @@ onMounted(async () => {
 
         <!-- link -->
 
-        <!-- <button class="flex items-center p-2 text-gray-400 bg-white rounded-full shadow hover:text-gray-700 text-md"> -->
+        <!-- <button class="flex items-center p-2 text-gray-400 bg-white rounded-full shadow-sm hover:text-gray-700 text-md"> -->
         <!--   <svg width="20" height="20" class="" fill="currentColor" viewBox="0 0 1792 1792" -->
         <!--     xmlns="http://www.w3.org/2000/svg"> -->
         <!--     <path -->
@@ -44,7 +44,7 @@ onMounted(async () => {
 
         <!-- 通知 -->
 
-        <!-- <button class="flex items-center p-2 text-gray-400 bg-white rounded-full shadow hover:text-gray-700 text-md"> -->
+        <!-- <button class="flex items-center p-2 text-gray-400 bg-white rounded-full shadow-sm hover:text-gray-700 text-md"> -->
         <!--   <svg width="20" height="20" class="text-gray-400" fill="currentColor" viewBox="0 0 1792 1792" -->
         <!--     xmlns="http://www.w3.org/2000/svg"> -->
         <!--     <path -->

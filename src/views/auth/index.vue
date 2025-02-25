@@ -12,11 +12,11 @@
           <div class="flex flex-col pt-4">
             <div class="flex relative">
               <span
-                class="inline-flex items-center px-3 border-t bg-white border-l border-b border-gray-300 text-gray-500 shadow-sm text-sm">
+                class="inline-flex items-center px-3 border-t bg-white border-l border-b border-gray-300 text-gray-500 shadow-xs text-sm">
                 <AuthEmail />
               </span>
               <input v-model="email" @input="validateEmailInput" type="text" id="email"
-                class="flex-1 appearance-none border border-gray-300 w-full py-2 px-4 bg-white text-gray-700 placeholder-gray-400 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"
+                class="flex-1 appearance-none border border-gray-300 w-full py-2 px-4 bg-white text-gray-700 placeholder-gray-400 shadow-xs text-base focus:outline-hidden focus:ring-2 focus:ring-purple-600 focus:border-transparent"
                 placeholder="Email" />
             </div>
             <p v-if="emailValidateMsg.length > 0" class="mt-2 text-sm text-red-600">
@@ -29,11 +29,11 @@
           ]">
             <div class="flex relative">
               <span
-                class="inline-flex items-center px-3 border-t bg-white border-l border-b border-gray-300 text-gray-500 shadow-sm text-sm">
+                class="inline-flex items-center px-3 border-t bg-white border-l border-b border-gray-300 text-gray-500 shadow-xs text-sm">
                 <AuthLock />
               </span>
               <input v-model="password" @input="validatePasswordInput" type="password" id="password"
-                class="flex-1 appearance-none border border-gray-300 w-full py-2 px-4 bg-white text-gray-700 placeholder-gray-400 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"
+                class="flex-1 appearance-none border border-gray-300 w-full py-2 px-4 bg-white text-gray-700 placeholder-gray-400 shadow-xs text-base focus:outline-hidden focus:ring-2 focus:ring-purple-600 focus:border-transparent"
                 placeholder="Password" />
             </div>
             <p v-if="passwordValidateMsg.length > 0" class="mt-2 text-sm text-red-600">
@@ -43,12 +43,12 @@
           <div v-if="pageName === AuthPageEnum.Register" class="flex flex-col mb-4">
             <div class="flex relative">
               <span
-                class="inline-flex items-center px-3 border-t bg-white border-l border-b border-gray-300 text-gray-500 shadow-sm text-sm">
+                class="inline-flex items-center px-3 border-t bg-white border-l border-b border-gray-300 text-gray-500 shadow-xs text-sm">
                 <AuthLock />
               </span>
               <input @input="validateConfirmPasswordInput" v-model="confirm_password" type="password"
                 id="confirm_password"
-                class="flex-1 appearance-none border border-gray-300 w-full py-2 px-4 bg-white text-gray-700 placeholder-gray-400 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"
+                class="flex-1 appearance-none border border-gray-300 w-full py-2 px-4 bg-white text-gray-700 placeholder-gray-400 shadow-xs text-base focus:outline-hidden focus:ring-2 focus:ring-purple-600 focus:border-transparent"
                 placeholder="Confirm Password" />
             </div>
             <p v-if="confirmPasswordValidateMsg.length > 0" class="mt-2 text-sm text-red-600">
@@ -58,14 +58,14 @@
           <div v-if="pageName === AuthPageEnum.Register" class="flex flex-col mb-12">
             <div class="flex relative">
               <span
-                class="inline-flex items-center px-3 border-t bg-blue border-l border-b border-gray-300 text-gray-500 shadow-sm text-sm">
+                class="inline-flex items-center px-3 border-t bg-blue border-l border-b border-gray-300 text-gray-500 shadow-xs text-sm">
                 <AuthEmail />
               </span>
               <input @input="validateVerificationCodeInput" v-model="verificationCode" type="text" id="verificationCode"
-                class="inline-flex flex-1 appearance-none border border-gray-300 w-60 py-2 px-4 bg-white text-gray-700 placeholder-gray-400 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent"
+                class="inline-flex flex-1 appearance-none border border-gray-300 w-60 py-2 px-4 bg-white text-gray-700 placeholder-gray-400 shadow-xs text-base focus:outline-hidden focus:ring-2 focus:ring-purple-600 focus:border-transparent"
                 placeholder="Verification Code" />
               <button @click="sendVerificationCode" type="button" :disabled="countdown > 0" :class="[
-                'w-48 px-6 py-2 transition ease-in duration-200 hover:text-white border-2 border-gray-500 focus:outline-none',
+                'w-48 px-6 py-2 transition ease-in duration-200 hover:text-white border-2 border-gray-500 focus:outline-hidden',
                 countdown > 0 ? 'hover:bg-gray-300' : 'hover:bg-gray-800',
               ]">
                 {{ countdown > 0 ? `Resend in ${countdown}s` : "Send Code" }}
@@ -76,7 +76,7 @@
             </p>
           </div>
           <button @click="onSubmit" type="submit"
-            class="w-full px-4 py-2 text-base font-semibold text-center text-white transition duration-200 ease-in bg-black shadow-md hover:text-black hover:bg-white focus:outline-none focus:ring-2">
+            class="w-full px-4 py-2 text-base font-semibold text-center text-white transition duration-200 ease-in bg-black shadow-md hover:text-black hover:bg-white focus:outline-hidden focus:ring-2">
             <span class="w-full"> Submit </span>
           </button>
         </form>
