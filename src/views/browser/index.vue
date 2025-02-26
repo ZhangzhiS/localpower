@@ -1,7 +1,7 @@
 <template>
   <div class="container w-full px-4 mx-auto sm:px-8">
     <div class="py-8">
-      <div class="flex flex-row justify-between w-full mb-1 sm:mb-0">
+      <div class="flex flex-row justify-between w-full mb-5 sm:mb-0">
         <h1 class="text-2xl items-center">Browser</h1>
         <div class="text-end">
           <form
@@ -13,24 +13,37 @@
             </div>
             <button
               class="shrink-0 px-4 py-2 text-base font-semibold text-white bg-purple-600 rounded-lg shadow-md hover:bg-purple-700 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-purple-200"
-              type="submit">
+              @click="showModal = true" type="submit">
               Filter
             </button>
           </form>
         </div>
       </div>
-      <Table :columns="columns" :data="data" :actions="[{ label: 'edit', onClick: editAction }]"></Table>
+      <Table class="mt-8" :columns="columns" :data="data" :actions="[{ label: 'edit', onClick: editAction }]"></Table>
     </div>
   </div>
+
+  <FpEditModal v-model="showModal">
+
+  </FpEditModal>
 </template>
 
 <script setup lang="ts">
 import Table from "@/components/Table/index.vue";
 import { columns } from "./dataSet";
+import FpEditModal from "./FpEditModal.vue";
+import { ref } from "vue";
+
+const showModal = ref(false);
 
 const data = [{ id: 1, name: "John Doe", age: 30 }];
 
 const editAction = (row: any) => {
   console.log("Edit row:", row);
+};
+
+const handleConfirm = () => {
+  alert("确认操作");
+  showModal.value = false;
 };
 </script>

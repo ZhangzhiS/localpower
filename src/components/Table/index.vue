@@ -118,6 +118,7 @@ const handlePageChange = (page: number) => {
 
 .table-container {
   @apply px-4 py-4 -mx-4 overflow-x-auto;
+
   @media (min-width: 640px) {
     @apply -mx-8 px-8;
   }
