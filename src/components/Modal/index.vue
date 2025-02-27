@@ -7,7 +7,7 @@
         @click.self="close">
         <!-- 弹窗主体 -->
         <div
-          class="relative m-20 max-h-[calc(100vh-10rem)] w-full max-w-4xl transform overflow-y-auto rounded-lg bg-white p-6 shadow-xl transition-all">
+          class="relative m-40 max-h-[calc(100vh-10rem)] w-full max-w-6xl transform overflow-y-auto rounded-lg bg-white p-6 shadow-xl transition-all">
           <!-- 关闭按钮 -->
           <button @click="close" class="absolute right-4 top-4 text-gray-400 hover:text-gray-500">
             <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
