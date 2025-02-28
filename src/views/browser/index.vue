@@ -16,10 +16,15 @@
               @click="showModal = true" type="submit">
               Filter
             </button>
+            <button
+              class="shrink-0 px-4 py-2 text-base font-semibold text-white bg-green-600 rounded-lg shadow-md hover:bg-purple-700 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-purple-200"
+              @click="showModal = true" type="submit">
+              Add
+            </button>
           </form>
         </div>
       </div>
-      <Table class="mt-8" :columns="columns" :data="data" :actions="[{ label: 'edit', onClick: editAction }]"></Table>
+      <Table class="mt-4" :columns="columns" :data="data" :actions="[{ label: 'edit', onClick: editAction }]" :show-pagination="true"></Table>
     </div>
   </div>
 

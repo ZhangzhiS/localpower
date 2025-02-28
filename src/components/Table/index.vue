@@ -42,11 +42,11 @@
           </template>
         </tbody>
       </table>
-    </div>
-    <div v-if="showPagination" class="pagination-wrapper">
-      <slot name="pagination">
-        <Pagination :total="totalItems" @page-change="handlePageChange" />
-      </slot>
+      <div v-if="showPagination">
+        <slot name="pagination">
+          <Pagination :total="totalItems" @page-change="handlePageChange" />
+        </slot>
+      </div>
     </div>
   </div>
 </template>
@@ -166,6 +166,6 @@ const handlePageChange = (page: number) => {
 }
 
 .pagination-wrapper {
-  @apply mt-4;
+  @apply mt-0;
 }
 </style>

@@ -13,8 +13,8 @@
 		"windows": [
 			{
 				"title": "Local Power",
-				"width": 1400,
-				"height": 950,
+				"width": 1600,
+				"height": 1250,
 				"minWidth": 1000,
 				"minHeight": 750
 			}
@@ -33,5 +33,10 @@
 			"icons/icon.icns",
 			"icons/icon.ico"
 		]
+	},
+	"plugins": {
+		 "sql": {
+      "preload": ["sqlite:localPower.db"]
+    }
 	}
 }

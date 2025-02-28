@@ -11,115 +11,51 @@
           </p>
 
           <div
-            class="mt-3 px-10 space-y-3 border-b border-gray-900/10 pb-12 sm:border-t sm:divide-y sm:divide-gray-900/10 sm:space-y-1 sm:pb-0"
-          >
+            class="mt-3 px-10 space-y-3 border-b border-gray-900/10 pb-12 sm:border-t sm:divide-y sm:divide-gray-900/10 sm:space-y-1 sm:pb-0">
             <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
-              <label
-                for="about"
-                class="block text-sm font-medium text-gray-900 sm:pt-1.5"
-              >
+              <label for="about" class="block text-sm font-medium text-gray-900 sm:pt-1.5">
                 GPU
               </label>
               <div class="mt-2 sm:col-span-2 sm:mt-0">
-                <ComBox
-                  :options="gpu_options"
-                  placeholder="选择显卡"
-                  :filterFn="customFilter"
-                ></ComBox>
+                <ComBox :options="gpu_options" placeholder="选择显卡" :filterFn="customFilter"></ComBox>
               </div>
             </div>
 
-            <Input
-              id="gl_rend"
-              name="gl_rend"
-              label="Renderer"
-              type="text"
-              placeholder=""
-              v-model="fp.gl_rend"
-            />
+            <Input id="gl_rend" name="gl_rend" label="Renderer" type="text" placeholder="" v-model="fp.gl_rend" />
 
-            <Input
-              id="gl_rd"
-              name="gl_rd"
-              label="GPU Drive"
-              type="text"
-              placeholder=""
-              v-model="fp.gl_rd"
-            />
+            <Input id="gl_rd" name="gl_rd" label="GPU Drive" type="text" placeholder="" v-model="fp.gl_rd" />
 
-            <Input
-              id="os_ver"
-              name="os_ver"
-              label="系统版本"
-              type="text"
-              placeholder=""
-              v-model="fp.os_ver"
-            />
             <div class="flex gap-15">
               <div class="flex-1">
-                <Input
-                  id="os_mem"
-                  name="os_mem"
-                  label="内存"
-                  type="text"
-                  placeholder=""
-                  v-model="fp.os_mem"
-                />
+                <Input id="os_name" name="os_name" label="系统" type="text" placeholder="" v-model="currentPlatform" />
               </div>
               <div class="flex-1">
-                <Input
-                  id="proc_num"
-                  name="proc_num"
-                  label="CPU 数量"
-                  type="text"
-                  placeholder=""
-                  v-model="fp.proc_num"
-                />
+                <Input id="os_ver" name="os_ver" label="系统版本" type="text" placeholder="" v-model="versionInfo" />
+              </div>
+            </div>
+            <div class="flex gap-15">
+              <div class="flex-1">
+                <Input id="os_mem" name="os_mem" label="内存" type="text" placeholder="" v-model="fp.os_mem" />
+              </div>
+              <div class="flex-1">
+                <Input id="proc_num" name="proc_num" label="CPU 数量" type="text" placeholder="" v-model="fp.proc_num" />
               </div>
             </div>
 
             <div class="flex gap-15">
               <div class="flex-1">
-                <Input
-                  id="audio"
-                  name="audio"
-                  label="音频噪音"
-                  type="text"
-                  placeholder=""
-                  v-model="fp.audio"
-                />
+                <Input id="audio" name="audio" label="音频噪音" type="text" placeholder="" v-model="fp.audio" />
               </div>
               <div class="flex-1">
-                <Input
-                  id="css"
-                  name="css"
-                  label="Css 噪音"
-                  type="text"
-                  placeholder=""
-                  v-model="fp.css"
-                />
+                <Input id="css" name="css" label="Css 噪音" type="text" placeholder="" v-model="fp.css" />
               </div>
             </div>
             <div class="flex gap-15">
               <div class="flex-1">
-                <Input
-                  id="cv_n"
-                  name="cv_n"
-                  label="Canvas 噪音(n)"
-                  type="text"
-                  placeholder=""
-                  v-model="fp.cv_n"
-                />
+                <Input id="cv_n" name="cv_n" label="Canvas 噪音(n)" type="text" placeholder="" v-model="fp.cv_n" />
               </div>
               <div class="flex-1">
-                <Input
-                  id="cv_s"
-                  name="cv_s"
-                  label="Canvas 噪音(s)"
-                  type="text"
-                  placeholder=""
-                  v-model="fp.cv_s"
-                />
+                <Input id="cv_s" name="cv_s" label="Canvas 噪音(s)" type="text" placeholder="" v-model="fp.cv_s" />
               </div>
             </div>
           </div>
@@ -128,16 +64,10 @@
     </form>
 
     <template #footer>
-      <button
-        @click="showModal = false"
-        class="px-4 py-2 text-gray-600 hover:text-gray-800"
-      >
+      <button @click="showModal = false" class="px-4 py-2 text-gray-600 hover:text-gray-800">
         取消
       </button>
-      <button
-        @click="handleConfirm"
-        class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
-      >
+      <button @click="handleConfirm" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
         确认
       </button>
     </template>
@@ -150,6 +80,7 @@ import Modal from "@/components/Modal/index.vue";
 import ComBox from "@/components/Select/CombBox/index.vue";
 import Input from "./Input.vue";
 import { FingerPrintModel } from "@/lib/types";
+import { platform, version } from "@tauri-apps/plugin-os";
 
 const gpu_options = [
   { value: "1", label: "Wade Cooper" },
@@ -192,6 +123,9 @@ const handleConfirm = () => {
   alert("确认操作");
   showModal.value = false;
 };
+
+const currentPlatform = platform();
+const versionInfo = version();
 
 defineComponent({
   name: "FpEditModal",
