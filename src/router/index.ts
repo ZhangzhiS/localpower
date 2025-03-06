@@ -25,6 +25,18 @@ export const constantRoutes: RouteRecordRaw[] = [
 				component: () => import("@/views/browser/index.vue"),
 				meta: { title: "Browser", icon: Browser, hidden: false },
 			},
+			{
+				path: "/telegram",
+				name: "Telegram",
+				component: () => import("@/views/telegram/index.vue"),
+				meta: { title: "Telegram", icon: Browser, hidden: false },
+			},
+			{
+				path: "/scripts",
+				name: "Scripts",
+				component: () => import("@/views/scripts/index.vue"),
+				meta: { title: "Scripts", icon: Browser, hidden: false },
+			},
 		],
 	},
 	{
