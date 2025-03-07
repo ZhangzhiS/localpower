@@ -28,7 +28,13 @@
       <Table class="mt-4" :columns="columns" :data="data" :actions="[
         { label: 'edit', onClick: editAction },
         { label: 'delete', onClick: deleteAction },
-      ]" :show-pagination="true"></Table>
+        { label: 'run', onClick: runAction },
+      ]" :show-pagination="true">
+        <template #cell-status="{ value }">
+          <!-- <text :status="value === 1 ? 'success' : 'error'" /> -->
+          {{ value === 1 ? "success" : "error" }}
+        </template>
+      </Table>
     </div>
   </div>
 </template>
@@ -40,13 +46,17 @@ import { ref } from "vue";
 
 const showModal = ref(false);
 
-const data = [{ id: 1, name: "John Doe", age: 30 }];
+const data = [{ name: "John Doe", url: "aaaa", account_num: 1, status: 1 }];
 
 const editAction = (row: any) => {
   console.log("Edit row:", row);
 };
 
 const deleteAction = (row: any) => {
+  console.log("Edit row:", row);
+};
+
+const runAction = (row: any) => {
   console.log("Edit row:", row);
 };
 

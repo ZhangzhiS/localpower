@@ -24,7 +24,10 @@
           </form>
         </div>
       </div>
-      <Table class="mt-4" :columns="columns" :data="data" :actions="[{ label: 'edit', onClick: editAction }]" :show-pagination="true"></Table>
+      <Table class="mt-4" :columns="columns" :data="data" :actions="[
+        { label: 'edit', onClick: editAction },
+        { label: 'run', onClick: startAction },
+      ]" :show-pagination="true"></Table>
     </div>
   </div>
 
@@ -38,6 +41,10 @@ import { ref } from "vue";
 const showModal = ref(false);
 
 const data = [{ id: 1, name: "John Doe", age: 30 }];
+
+const startAction = (row: any) => {
+  console.log("Edit row:", row);
+}
 
 const editAction = (row: any) => {
   console.log("Edit row:", row);
