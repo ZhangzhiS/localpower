@@ -6,9 +6,9 @@ const props = defineProps(["toggleSidebar"]);
 
 const userStore = useUserStore();
 
-const popupRef = ref<HTMLElement | null>(null)
-const burgerRef = ref<HTMLElement | null>(null)
-const checkboxRef = ref<HTMLInputElement | null>(null)
+const popupRef = ref<HTMLElement | null>(null);
+const burgerRef = ref<HTMLElement | null>(null);
+const checkboxRef = ref<HTMLInputElement | null>(null);
 
 defineComponent({
   name: "Header",
@@ -22,19 +22,18 @@ const clickOutsideHandler = (event: MouseEvent) => {
     !popupRef.value.contains(event.target as Node) &&
     !burgerRef.value.contains(event.target as Node)
   ) {
-    checkboxRef.value.checked = false
+    checkboxRef.value.checked = false;
   }
-}
+};
 
 onMounted(async () => {
   await userStore.getAccountDetail();
-  document.addEventListener('click', clickOutsideHandler)
+  document.addEventListener("click", clickOutsideHandler);
 });
 
 onUnmounted(() => {
-  document.removeEventListener('click', clickOutsideHandler)
-})
-
+  document.removeEventListener("click", clickOutsideHandler);
+});
 </script>
 
 <template>
@@ -85,7 +84,7 @@ onUnmounted(() => {
         <button class="flex items-center text-gray-500 dark:text-white text-md">
           {{ userStore.user.email }}
           <label class="popup ml-2" ref="popupRef">
-            <input type="checkbox"  ref="checkboxRef"  />
+            <input type="checkbox" ref="checkboxRef" />
             <div class="burger" tabindex="0" ref="burgerRef">
               <span></span>
               <span></span>

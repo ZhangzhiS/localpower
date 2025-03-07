@@ -24,13 +24,14 @@
           </form>
         </div>
       </div>
-      <Table class="mt-4" :columns="columns" :data="data" :actions="[{ label: 'edit', onClick: editAction }]" :show-pagination="true"></Table>
+      <Table class="mt-4" :columns="columns" :data="data" :actions="[
+        { label: 'edit', onClick: editAction },
+        { label: 'delete', onClick: deleteAction },
+      ]" :show-pagination="true"></Table>
     </div>
   </div>
 
-  <FpEditModal v-model="showModal">
-
-  </FpEditModal>
+  <FpEditModal v-model="showModal"> </FpEditModal>
 </template>
 
 <script setup lang="ts">
@@ -44,6 +45,10 @@ const showModal = ref(false);
 const data = [{ id: 1, name: "John Doe", age: 30 }];
 
 const editAction = (row: any) => {
+  console.log("Edit row:", row);
+};
+
+const deleteAction = (row: any) => {
   console.log("Edit row:", row);
 };
 

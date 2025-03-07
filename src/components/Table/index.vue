@@ -4,10 +4,21 @@
       <table class="data-table">
         <thead>
           <tr>
-            <th v-for="column in columns" :key="column.field" class="table-header" :style="{ width: column.width }">
+            <th 
+              v-for="column in columns" 
+              :key="column.field" 
+              class="table-header"
+              :style="{
+                width: column.width ? (typeof column.width === 'number' ? `${column.width}px` : column.width) : undefined,
+                minWidth: column.minWidth ? (typeof column.minWidth === 'number' ? `${column.minWidth}px` : column.minWidth) : undefined,
+                maxWidth: column.maxWidth ? (typeof column.maxWidth === 'number' ? `${column.maxWidth}px` : column.maxWidth) : undefined
+              }"
+            >
               {{ column.title }}
             </th>
-            <th v-if="hasActions" class="table-header action-header" />
+            <th v-if="hasActions" class="table-header action-header flex justify-end">
+              <div class="mr-4">operate</div>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -27,16 +38,27 @@
           </template>
           <template v-else>
             <tr v-for="row in data" :key="row.id" class="table-row" @click="handleRowClick(row)">
-              <td v-for="column in columns" :key="column.field" class="table-cell">
+              <td 
+                v-for="column in columns" 
+                :key="column.field" 
+                class="table-cell"
+                :style="{
+                  width: column.width ? (typeof column.width === 'number' ? `${column.width}px` : column.width) : undefined,
+                  minWidth: column.minWidth ? (typeof column.minWidth === 'number' ? `${column.minWidth}px` : column.minWidth) : undefined,
+                  maxWidth: column.maxWidth ? (typeof column.maxWidth === 'number' ? `${column.maxWidth}px` : column.maxWidth) : undefined
+                }"
+              >
                 <slot :name="`cell-${column.field}`" :value="row[column.field]" :row="row">
                   {{ row[column.field] }}
                 </slot>
               </td>
-              <td v-if="hasActions" class="table-cell action-cell">
-                <button v-for="action in actions" :key="action.label" type="button" class="action-button"
-                  @click.stop="action.onClick(row, $event)">
-                  {{ action.label }}
-                </button>
+              <td v-if="hasActions" class="table-cell">
+                <div class="flex justify-end space-x-4 mr-4">
+                  <button v-for="action in actions" :key="action.label" type="button" class="action-button"
+                    @click.stop="action.onClick(row, $event)">
+                    {{ action.label }}
+                  </button>
+                </div>
               </td>
             </tr>
           </template>
@@ -58,7 +80,9 @@ import Pagination from "./components/pagination.vue";
 interface BasicColumn {
   title: string;
   field: string;
-  width?: string;
+  width?: string | number;  // 支持 string 和 number 类型
+  minWidth?: string | number; // 新增最小宽度
+  maxWidth?: string | number; // 新增最大宽度
   sortable?: boolean;
 }
 
