@@ -2,6 +2,9 @@ import type { App } from "vue";
 import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
 import Home from "@/components/Icons/Home.vue";
 import Browser from "@/components/Icons/Browser.vue";
+import Telegram from "@/components/Icons/Telegram.vue";
+import Scripts from "@/components/Icons/Scripts.vue";
+
 import { TOKEN_KEY } from "@/enums";
 
 export const Layout = () => import("@/layout/index.vue");
@@ -29,29 +32,29 @@ export const constantRoutes: RouteRecordRaw[] = [
 				path: "/telegram",
 				name: "Telegram",
 				component: () => import("@/views/telegram/index.vue"),
-				meta: { title: "Telegram", icon: Browser, hidden: false },
+				meta: { title: "Telegram", icon: Telegram, hidden: false },
 			},
 			{
 				path: "/scripts",
 				name: "Scripts",
 				component: () => import("@/views/scripts/index.vue"),
-				meta: { title: "Scripts", icon: Browser, hidden: false },
+				meta: { title: "Scripts", icon: Scripts, hidden: false },
 			},
 		],
 	},
 	{
 		path: "/redirect/:path(.*)",
-		component: () => import("@/views/redirect/index.vue"),
+		component: () => import("@/views/other/redirect/index.vue"),
 		meta: { hidden: true },
 	},
 	{
 		path: "/auth",
-		component: () => import("@/views/auth/index.vue"),
+		component: () => import("@/views/other/auth/index.vue"),
 		meta: { title: "Login", hidden: true },
 	},
 	{
 		path: "/err/start",
-		component: () => import("@/views/err/startError/index.vue"),
+		component: () => import("@/views/other/err/startError/index.vue"),
 		meta: { title: "Error", hidden: true },
 	},
 ];
