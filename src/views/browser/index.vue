@@ -24,10 +24,7 @@
           </form>
         </div>
       </div>
-      <Table class="mt-4" :columns="columns" :data="data" :actions="[
-        { label: 'edit', onClick: editAction },
-        { label: 'delete', onClick: deleteAction },
-      ]" :show-pagination="true"></Table>
+      <Table class="mt-4" :columns="columns" :data="data" :actions="browerActions" :show-pagination="true"></Table>
     </div>
   </div>
 
@@ -38,9 +35,35 @@
 import Table from "@/components/Table/index.vue";
 import { columns } from "./dataSet";
 import FpEditModal from "./components/FpEditModal.vue";
-import { ref } from "vue";
+import { computed, ref } from "vue";
+import Play from "@/components/Icons/Play.vue";
+import Edit from "@/components/Icons/Edit.vue";
 
 const showModal = ref(false);
+
+const playStates = ref<Record<number, boolean>>({});
+
+const togglePlay = (row: any) => {
+  playStates.value[row.id] = !playStates.value[row.id];
+};
+
+const browerActions = computed(() => {
+  return [
+    {
+      label: "",
+      onClick: togglePlay,
+      color: "green",
+      icon: {
+        component: Play,
+        props: (row: any) => ({
+          isPlaying: !!playStates.value[row.id],
+        }),
+      },
+    },
+    { label: "", onClick: editAction, color: "blue", icon: Edit },
+    { label: "delete", onClick: deleteAction, color: "red" },
+  ];
+});
 
 const data = [{ id: 1, name: "John Doe", age: 30 }];
 

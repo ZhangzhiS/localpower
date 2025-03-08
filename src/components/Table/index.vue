@@ -23,8 +23,8 @@
             }">
               {{ column.title }}
             </th>
-            <th v-if="hasActions" class="table-header action-header flex justify-end">
-              <div class="mr-4">operate</div>
+            <th v-if="hasActions" class="table-header action-header flex justify-center">
+              operate
             </th>
           </tr>
         </thead>
@@ -70,10 +70,15 @@
                 </template>
               </td>
               <td v-if="hasActions" class="table-cell">
-                <div class="flex justify-end space-x-4 mr-4">
-                  <button v-for="action in actions" :key="action.label" type="button" class="action-button"
+                <div class="flex justify-center space-x-4">
+                  <button v-for="action in actions" :key="action.label" type="button"
+                    class="action-button flex items-center space-x-1" :style="{ color: action.color || '#dc2626' }"
                     @click.stop="action.onClick(row, $event)">
-                    {{ action.label }}
+                    <component v-if="action.icon" :is="action.icon.component" v-bind="typeof action.icon.props === 'function'
+                        ? action.icon.props(row)
+                        : action.icon.props
+                      " class="h-5 w-5" @toggle="action.onClick(row, $event)" />
+                    <span>{{ action.label }}</span>
                   </button>
                 </div>
               </td>
@@ -106,6 +111,8 @@ interface BasicColumn {
 interface TableAction {
   label: string;
   onClick: (row: any, event: MouseEvent) => void;
+  color?: string; // 自定义颜色
+  icon?: string | Component; // 图标类名或组件
 }
 
 const props = defineProps({
@@ -174,7 +181,7 @@ const handlePageChange = (page: number) => {
 }
 
 .table-header {
-  @apply px-5 py-3 text-sm font-normal text-left text-gray-800 uppercase bg-white border-b border-gray-200;
+  @apply px-5 py-3 text-sm font-normal text-center text-gray-800 uppercase bg-white border-b border-gray-200;
 }
 
 .action-header {
@@ -199,11 +206,11 @@ const handlePageChange = (page: number) => {
 }
 
 .table-row {
-  @apply transition-colors cursor-pointer hover:bg-gray-50;
+  @apply text-center transition-colors cursor-pointer hover:bg-gray-50;
 }
 
 .action-button {
-  @apply text-indigo-600 hover:text-indigo-900 focus:outline-hidden;
+  @apply hover:opacity-80 transition-opacity focus:outline-none;
 }
 
 .pagination-wrapper {
