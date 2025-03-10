@@ -4,26 +4,34 @@
       <table class="data-table">
         <thead>
           <tr>
-            <th v-for="column in columns" :key="column.field" class="table-header" :style="{
-              width: column.width
-                ? typeof column.width === 'number'
-                  ? `${column.width}px`
-                  : column.width
-                : undefined,
-              minWidth: column.minWidth
-                ? typeof column.minWidth === 'number'
-                  ? `${column.minWidth}px`
-                  : column.minWidth
-                : undefined,
-              maxWidth: column.maxWidth
-                ? typeof column.maxWidth === 'number'
-                  ? `${column.maxWidth}px`
-                  : column.maxWidth
-                : undefined,
-            }">
+            <th
+              v-for="column in columns"
+              :key="column.field"
+              class="table-header"
+              :style="{
+                width: column.width
+                  ? typeof column.width === 'number'
+                    ? `${column.width}px`
+                    : column.width
+                  : undefined,
+                minWidth: column.minWidth
+                  ? typeof column.minWidth === 'number'
+                    ? `${column.minWidth}px`
+                    : column.minWidth
+                  : undefined,
+                maxWidth: column.maxWidth
+                  ? typeof column.maxWidth === 'number'
+                    ? `${column.maxWidth}px`
+                    : column.maxWidth
+                  : undefined,
+              }"
+            >
               {{ column.title }}
             </th>
-            <th v-if="hasActions" class="table-header action-header flex justify-center">
+            <th
+              v-if="hasActions"
+              class="table-header action-header flex justify-center"
+            >
               operate
             </th>
           </tr>
@@ -44,26 +52,40 @@
             </tr>
           </template>
           <template v-else>
-            <tr v-for="row in data" :key="row.id" class="table-row" @click="handleRowClick(row)">
-              <td v-for="column in columns" :key="column.field" class="table-cell" :style="{
-                width: column.width
-                  ? typeof column.width === 'number'
-                    ? `${column.width}px`
-                    : column.width
-                  : undefined,
-                minWidth: column.minWidth
-                  ? typeof column.minWidth === 'number'
-                    ? `${column.minWidth}px`
-                    : column.minWidth
-                  : undefined,
-                maxWidth: column.maxWidth
-                  ? typeof column.maxWidth === 'number'
-                    ? `${column.maxWidth}px`
-                    : column.maxWidth
-                  : undefined,
-              }">
+            <tr
+              v-for="row in data"
+              :key="row.id"
+              class="table-row"
+              @click="handleRowClick(row)"
+            >
+              <td
+                v-for="column in columns"
+                :key="column.field"
+                class="table-cell"
+                :style="{
+                  width: column.width
+                    ? typeof column.width === 'number'
+                      ? `${column.width}px`
+                      : column.width
+                    : undefined,
+                  minWidth: column.minWidth
+                    ? typeof column.minWidth === 'number'
+                      ? `${column.minWidth}px`
+                      : column.minWidth
+                    : undefined,
+                  maxWidth: column.maxWidth
+                    ? typeof column.maxWidth === 'number'
+                      ? `${column.maxWidth}px`
+                      : column.maxWidth
+                    : undefined,
+                }"
+              >
                 <template v-if="$slots[`cell-${column.field}`]">
-                  <slot :name="`cell-${column.field}`" :value="row[column.field]" :row="row" />
+                  <slot
+                    :name="`cell-${column.field}`"
+                    :value="row[column.field]"
+                    :row="row"
+                  />
                 </template>
                 <template v-else>
                   {{ row[column.field] }}
@@ -71,13 +93,38 @@
               </td>
               <td v-if="hasActions" class="table-cell">
                 <div class="flex justify-center space-x-4">
-                  <button v-for="action in actions" :key="action.label" type="button"
-                    class="action-button flex items-center space-x-1" :style="{ color: action.color || '#dc2626' }"
-                    @click.stop="action.onClick(row, $event)">
-                    <component v-if="action.icon" :is="action.icon.component" v-bind="typeof action.icon.props === 'function'
-                        ? action.icon.props(row)
-                        : action.icon.props
-                      " class="h-5 w-5" @toggle="action.onClick(row, $event)" />
+                  <button
+                    v-for="action in actions"
+                    :key="action.label"
+                    type="button"
+                    class="action-button flex items-center space-x-1"
+                    :style="{ color: action.color || '#dc2626' }"
+                    @click.stop="action.onClick(row, $event)"
+                  >
+                    <template
+                      v-if="
+                        typeof action.icon === 'object' &&
+                        'component' in action.icon
+                      "
+                    >
+                      <component
+                        :is="action.icon.component"
+                        v-bind="
+                          action.icon.props
+                            ? typeof action.icon.props === 'function'
+                              ? action.icon.props(row)
+                              : action.icon.props
+                            : {}
+                        "
+                        class="h-5 w-5"
+                        @toggle="action.onClick(row, $event)"
+                      />
+                    </template>
+                    <component
+                      v-else-if="action.icon"
+                      :is="action.icon"
+                      class="h-5 w-5"
+                    />
                     <span>{{ action.label }}</span>
                   </button>
                 </div>
@@ -97,22 +144,20 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import type { Component } from "vue";
 import Pagination from "./components/pagination.vue";
+import { BasicColumn } from ".";
 
-interface BasicColumn {
-  title: string;
-  field: string;
-  width?: string | number; // 支持 string 和 number 类型
-  minWidth?: string | number; // 新增最小宽度
-  maxWidth?: string | number; // 新增最大宽度
-  sortable?: boolean;
+interface IconConfig {
+  component: Component;
+  props?: Record<string, any> | ((row: any) => Record<string, any>);
 }
 
 interface TableAction {
   label: string;
   onClick: (row: any, event: MouseEvent) => void;
   color?: string; // 自定义颜色
-  icon?: string | Component; // 图标类名或组件
+  icon?: string | Component | IconConfig; // 图标类名、组件或配置对象
 }
 
 const props = defineProps({
