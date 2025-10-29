@@ -7,10 +7,9 @@ import "./index.css";
 import "vue-toastification/dist/index.css";
 
 function setup() {
-
   const app = createApp(App);
 
-  setupRouter(app)
+  setupRouter(app);
 
   const options = {
     draggable: false,
